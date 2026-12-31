@@ -9,3 +9,7 @@ def create_account(user_id: int, balance: Decimal, db: Session):
     db.commit()
     db.refresh(new_account)
     return new_account
+
+def account_lookup(account_id:int,db:Session):
+    existing_account = db.query(Account).filter(Account.id == account_id).first()
+    return existing_account
