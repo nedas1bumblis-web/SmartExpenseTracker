@@ -31,7 +31,7 @@ def user_login(user:UserLogin, db:Session):
     if not existing_user:
         raise HTTPException(status_code=400, detail="User does not exist")
     if not check_pwd(user.password, existing_user.password):
-        raise HTTPException(status_code=401, detail="Incorrect Password or Password")
+        raise HTTPException(status_code=401, detail="Incorrect Username or Password")
     return existing_user
 
 def authenticate_user(username:str, password:str,db:Session):
